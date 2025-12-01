@@ -1872,3 +1872,52 @@ body{
       .cpHero-title { font-size:26px; }
       .cpMapFrame { min-height:260px; }
     }
+
+
+
+   /* --- Only for the blog search bar (no image / text color changes) --- */
+
+/* Make the search bar a flexible row but allow the input to shrink */
+.blogSearchBar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  /* do NOT force wrapping by default; input will shrink instead */
+  flex-wrap: nowrap;
+}
+
+/* Allow the input to shrink inside the flex container (fixes overflow) */
+#blogSearchInput {
+  flex: 1 1 auto;   /* grow and shrink */
+  min-width: 0;     /* CRITICAL: allows the input to shrink inside flex */
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+  background: transparent; /* keeps your existing background/text colors unaffected */
+}
+
+/* Keep the button compact and prevent it from forcing width overflow */
+#blogSearchBtn {
+  flex: 0 0 auto;   /* fixed to its content size */
+  padding: 10px 14px;
+  border-radius: 8px;
+  white-space: nowrap;   /* prevent button text from wrapping */
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* On very narrow screens stack the button below the input so nothing overflows */
+@media (max-width: 360px) {
+  .blogSearchBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  #blogSearchBtn {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+}
